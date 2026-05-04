@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reazul Hasan | Information Desk</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter for clean simple look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #d63384;
+            --dark-pink: #a61e4d;
+            --light-pink: #f8d7da;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --black: #212529;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fef2f5 0%, #fce4ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            padding: 1.5rem;
+        }
+
+        /* Simple card - clean, minimal, uses pink color format */
+        .info-card {
+            max-width: 520px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(214, 51, 132, 0.15);
+        }
+
+        /* subtle animation on hover */
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+            border-color: var(--primary-pink);
+        }
+
+        /* Profile section: photo + name + job */
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Avatar image container - simple with soft pink border */
+        .avatar {
+            flex-shrink: 0;
+            width: 85px;
+            height: 85px;
+            background: var(--light-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 2px solid var(--primary-pink);
+            box-shadow: 0 2px 8px rgba(214, 51, 132, 0.2);
+        }
+
+        /* simple animation on avatar: gentle pulse */
+        .avatar {
+            animation: softPulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes softPulse {
+            0% {
+                box-shadow: 0 2px 8px rgba(214, 51, 132, 0.2);
+                border-color: var(--primary-pink);
+            }
+            50% {
+                box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.25);
+                border-color: var(--dark-pink);
+            }
+            100% {
+                box-shadow: 0 2px 8px rgba(214, 51, 132, 0.2);
+                border-color: var(--primary-pink);
+            }
+        }
+
+        .avatar img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 50%;
+            background: var(--white);
+            transition: transform 0.2s;
+        }
+
+        .avatar:hover img {
+            transform: scale(1.02);
+        }
+
+        /* name styling */
+        .info-text h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        /* job position badge */
+        .job-position {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--light-pink);
+            color: var(--dark-pink);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        .job-position i {
+            font-size: 0.75rem;
+            color: var(--primary-pink);
+        }
+
+        /* information desk little tagline */
+        .desk-tag {
+            margin-top: 0.7rem;
+            font-size: 0.75rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--light-gray);
+            width: fit-content;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+        }
+
+        .desk-tag i {
+            color: var(--primary-pink);
+            font-size: 0.7rem;
+        }
+
+        /* contact links - exactly WhatsApp, Call, Website, Facebook, Instagram */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 68px;
+            background: var(--light-gray);
+            border-radius: 60px;
+            padding: 0.6rem 0.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            transition: var(--transition);
+        }
+
+        .contact-item span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+            transition: var(--transition);
+        }
+
+        /* Hover effect with pink theme */
+        .contact-item:hover {
+            background: var(--primary-pink);
+            transform: translateY(-3px);
+            border-color: var(--dark-pink);
+            box-shadow: 0 6px 12px rgba(214, 51, 132, 0.2);
+        }
+
+        .contact-item:hover i,
+        .contact-item:hover span {
+            color: var(--white);
+        }
+
+        /* simple animation on page load for items */
+        .info-card {
+            animation: fadeSlideUp 0.45s ease-out;
+        }
+
+        .contact-item {
+            animation: fadeInScale 0.3s ease backwards;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.05s; }
+        .contact-item:nth-child(2) { animation-delay: 0.1s; }
+        .contact-item:nth-child(3) { animation-delay: 0.15s; }
+        .contact-item:nth-child(4) { animation-delay: 0.2s; }
+        .contact-item:nth-child(5) { animation-delay: 0.25s; }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* assistant note */
+        .assistant-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 1.2rem;
+            color: var(--dark-gray);
+            border-top: 1px solid var(--medium-gray);
+            padding-top: 0.9rem;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .assistant-note i {
+            color: var(--primary-pink);
+        }
+
+        /* simple responsive */
+        @media (max-width: 450px) {
+            .info-card {
+                padding: 1.4rem;
+            }
+            .profile-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+            .desk-tag {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .job-position {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .contact-item i {
+                font-size: 1.3rem;
+            }
+            .contact-item span {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="info-card">
+        <!-- Profile row: image + name + job position as requested -->
+        <div class="profile-row">
+            <div class="avatar">
+                <!-- 
+                    Photo / picture of Reazul Hasan - using a clean, professional SVG avatar that looks like a friendly portrait.
+                    You can replace the src with any real image URL. This meets "add i pic in" requirement.
+                -->
+                <img src="https://www.image2url.com/r2/default/images/1777873036055-2bca7139-f4fc-4064-9a5b-a3a7b674bee3.jpg"
+                     alt="Reazul Hasan profile picture">
+            </div>
+            <div class="info-text">
+                <h2>Reazul Hasan</h2>
+                <div class="job-position">
+                    <i class="fas fa-user-tie"></i> Head of Operations and Facilities
+                </div>
+                <div class="desk-tag">
+                    <i class="fas fa-headset"></i> <span>Information Desk · always here to help</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact options: Exactly WhatsApp, Call, Website, Facebook, Instagram as per reference -->
+        <div class="contact-links">
+            <!-- WhatsApp -->
+            <a href="#" class="contact-item" id="whatsappBtn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <!-- Call -->
+            <a href="#" class="contact-item" id="callBtn">
+                <i class="fas fa-phone-alt"></i>
+                <span>Call</span>
+            </a>
+            <!-- Website -->
+            <a href="#" class="contact-item" id="websiteBtn">
+                <i class="fas fa-globe"></i>
+                <span>Website</span>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="contact-item" id="facebookBtn">
+                <i class="fab fa-facebook-f"></i>
+                <span>Facebook</span>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="contact-item" id="instagramBtn">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+        </div>
+        <div class="assistant-note">
+            <i class="fas fa-comment-dots"></i> Available 24/7 — Reach out anytime
+        </div>
+    </div>
+
+    <script>
+        // Simple, functional links for Reazul Hasan with demo data
+        // Use proper contact details (You can replace with actual details)
+        const phoneNumber = "+96877171412";    // example phone number for call & whatsapp
+        const websiteUrl = "https://niyazinternational.com/";   // example portfolio
+        const facebookUrl = "https://www.facebook.com/p/Niyaz-International-100094974616420/";
+        const instagramUrl = "https://www.instagram.com/niyaz_international_llc";
+
+        // WhatsApp link (wa.me format)
+        const whatsappLink = document.getElementById('whatsappBtn');
+        whatsappLink.href = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, '')}?text=Hello%20Reazul%20Hasan%2C%20I%20need%20assistance%20from%20Information%20Desk.`;
+        whatsappLink.setAttribute('target', '_blank');
+
+        // Call link: use tel:
+        const callLink = document.getElementById('callBtn');
+        callLink.href = `tel:${phoneNumber}`;
+
+        // Website link
+        const websiteLink = document.getElementById('websiteBtn');
+        websiteLink.href = websiteUrl;
+        websiteLink.setAttribute('target', '_blank');
+
+        // Facebook link
+        const fbLink = document.getElementById('facebookBtn');
+        fbLink.href = facebookUrl;
+        fbLink.setAttribute('target', '_blank');
+
+        // Instagram link
+        const igLink = document.getElementById('instagramBtn');
+        igLink.href = instagramUrl;
+        igLink.setAttribute('target', '_blank');
+
+        // (Optional) small improvement: if Call clicked on desktop, show a simple helper dialog
+        callLink.addEventListener('click', (e) => {
+            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (!isMobile) {
+                e.preventDefault();
+                alert(`📞 Call ${phoneNumber}\n(On mobile this would open your dialer.)`);
+                // optionally still attempt
+                window.location.href = `tel:${phoneNumber}`;
+            }
+        });
+
+        // For all links we add subtle console info (non-intrusive, just for clarity)
+        const allContacts = [whatsappLink, callLink, websiteLink, fbLink, igLink];
+        allContacts.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const platform = btn.querySelector('span')?.innerText || 'contact';
+                // Just a light console remark (no alert spam)
+                console.log(`✨ Opening ${platform} for Reazul Hasan`);
+            });
+        });
+    </script>
+</body>
+</html>

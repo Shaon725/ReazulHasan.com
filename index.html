@@ -6,7 +6,7 @@
     <title>Reazul Hasan | Information Desk</title>
     <!-- Font Awesome 6 (free icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Fonts: Inter for clean simple look -->
+    <!-- Google Fonts: Inter for clean modern look -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -15,6 +15,7 @@
             box-sizing: border-box;
         }
 
+        /* color format from requirements - pink theme */
         :root {
             --primary-pink: #d63384;
             --dark-pink: #a61e4d;
@@ -26,6 +27,14 @@
             --black: #212529;
             --shadow: 0 4px 12px rgba(0,0,0,0.08);
             --transition: all 0.3s ease;
+            
+            /* Brand Colors for social media */
+            --whatsapp-green: #25D366;
+            --facebook-blue: #1877f2;
+            --instagram-gradient-start: #f58529;
+            --instagram-gradient-mid: #dd2a7b;
+            --instagram-gradient-end: #8134af;
+            --call-teal: #34b7f1;
         }
 
         body {
@@ -79,10 +88,6 @@
             transition: var(--transition);
             border: 2px solid var(--primary-pink);
             box-shadow: 0 2px 8px rgba(214, 51, 132, 0.2);
-        }
-
-        /* simple animation on avatar: gentle pulse */
-        .avatar {
             animation: softPulse 2.5s infinite ease-in-out;
         }
 
@@ -198,17 +203,92 @@
             transition: var(--transition);
         }
 
-        /* Hover effect with pink theme */
-        .contact-item:hover {
-            background: var(--primary-pink);
-            transform: translateY(-3px);
-            border-color: var(--dark-pink);
-            box-shadow: 0 6px 12px rgba(214, 51, 132, 0.2);
+        /* ========== Individual Brand Colors for WhatsApp, Facebook, Instagram ========== */
+        
+        /* WhatsApp own color + hover effect */
+        .contact-item.whatsapp i {
+            color: var(--whatsapp-green);
+        }
+        .contact-item.whatsapp:hover {
+            background: var(--whatsapp-green);
+            border-color: #128C7E;
+        }
+        .contact-item.whatsapp:hover i,
+        .contact-item.whatsapp:hover span {
+            color: var(--white);
         }
 
-        .contact-item:hover i,
-        .contact-item:hover span {
+        /* Facebook own color */
+        .contact-item.facebook i {
+            color: var(--facebook-blue);
+        }
+        .contact-item.facebook:hover {
+            background: var(--facebook-blue);
+            border-color: #0e5ec7;
+        }
+        .contact-item.facebook:hover i,
+        .contact-item.facebook:hover span {
             color: var(--white);
+        }
+
+        /* Instagram own gradient - we apply background gradient on hover, icon always brand gradient-ish */
+        .contact-item.instagram i {
+            background: radial-gradient(circle at 30% 110%, var(--instagram-gradient-start) 0%, var(--instagram-gradient-mid) 50%, var(--instagram-gradient-end) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            /* fallback for smoothness */
+        }
+        /* fallback solid color for older browsers that don't support background-clip text */
+        @supports not (background-clip: text) {
+            .contact-item.instagram i {
+                color: #dd2a7b;
+            }
+        }
+        .contact-item.instagram:hover {
+            background: linear-gradient(135deg, var(--instagram-gradient-start), var(--instagram-gradient-mid), var(--instagram-gradient-end));
+            border-color: #c13584;
+        }
+        .contact-item.instagram:hover i {
+            background: white;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .contact-item.instagram:hover span {
+            color: var(--white);
+        }
+
+        /* Call (Phone) stays pink-themed but we give it a nice teal/hover with pink blend */
+        .contact-item.call i {
+            color: var(--call-teal);
+        }
+        .contact-item.call:hover {
+            background: var(--primary-pink);
+            border-color: var(--dark-pink);
+        }
+        .contact-item.call:hover i,
+        .contact-item.call:hover span {
+            color: var(--white);
+        }
+
+        /* Website stays neutral but pink on hover */
+        .contact-item.website i {
+            color: var(--dark-gray);
+        }
+        .contact-item.website:hover {
+            background: var(--primary-pink);
+            border-color: var(--dark-pink);
+        }
+        .contact-item.website:hover i,
+        .contact-item.website:hover span {
+            color: var(--white);
+        }
+
+        /* Additional hover general effect to match animation */
+        .contact-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
         }
 
         /* simple animation on page load for items */
@@ -265,7 +345,7 @@
             color: var(--primary-pink);
         }
 
-        /* simple responsive */
+        /* responsive adjustments */
         @media (max-width: 450px) {
             .info-card {
                 padding: 1.4rem;
@@ -299,7 +379,7 @@
             <div class="avatar">
                 <!-- 
                     Photo / picture of Reazul Hasan - using a clean, professional SVG avatar that looks like a friendly portrait.
-                    You can replace the src with any real image URL. This meets "add i pic in" requirement.
+                    This meets "add i pic in" requirement. You can replace the src with any real image URL.
                 -->
                 <img src="https://www.image2url.com/r2/default/images/1777873036055-2bca7139-f4fc-4064-9a5b-a3a7b674bee3.jpg"
                      alt="Reazul Hasan profile picture">
@@ -315,30 +395,30 @@
             </div>
         </div>
 
-        <!-- Contact options: Exactly WhatsApp, Call, Website, Facebook, Instagram as per reference -->
+        <!-- Contact options: Exactly WhatsApp, Call, Website, Facebook, Instagram with respective brand colors -->
         <div class="contact-links">
-            <!-- WhatsApp -->
-            <a href="#" class="contact-item" id="whatsappBtn">
+            <!-- WhatsApp - own color green -->
+            <a href="#" class="contact-item whatsapp" id="whatsappBtn">
                 <i class="fab fa-whatsapp"></i>
                 <span>WhatsApp</span>
             </a>
-            <!-- Call -->
-            <a href="#" class="contact-item" id="callBtn">
+            <!-- Call - phone icon with teal / pink hover -->
+            <a href="#" class="contact-item call" id="callBtn">
                 <i class="fas fa-phone-alt"></i>
                 <span>Call</span>
             </a>
-            <!-- Website -->
-            <a href="#" class="contact-item" id="websiteBtn">
+            <!-- Website - neutral / pink on hover -->
+            <a href="#" class="contact-item website" id="websiteBtn">
                 <i class="fas fa-globe"></i>
                 <span>Website</span>
             </a>
-            <!-- Facebook -->
-            <a href="#" class="contact-item" id="facebookBtn">
+            <!-- Facebook - brand blue -->
+            <a href="#" class="contact-item facebook" id="facebookBtn">
                 <i class="fab fa-facebook-f"></i>
                 <span>Facebook</span>
             </a>
-            <!-- Instagram -->
-            <a href="#" class="contact-item" id="instagramBtn">
+            <!-- Instagram - gradient brand style -->
+            <a href="#" class="contact-item instagram" id="instagramBtn">
                 <i class="fab fa-instagram"></i>
                 <span>Instagram</span>
             </a>
@@ -350,18 +430,19 @@
 
     <script>
         // Simple, functional links for Reazul Hasan with demo data
-        // Use proper contact details (You can replace with actual details)
+        // All links are set with appropriate URLs for demonstration.
+        // Replace these with actual contact information as needed.
         const phoneNumber = "+96877171412";    // example phone number for call & whatsapp
-        const websiteUrl = "https://niyazinternational.com/";   // example portfolio
+        const websiteUrl = "https://niyazinternational.com/";   // example portfolio / official website
         const facebookUrl = "https://www.facebook.com/p/Niyaz-International-100094974616420/";
         const instagramUrl = "https://www.instagram.com/niyaz_international_llc";
 
-        // WhatsApp link (wa.me format)
+        // WhatsApp link (wa.me format) - brand green
         const whatsappLink = document.getElementById('whatsappBtn');
         whatsappLink.href = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, '')}?text=Hello%20Reazul%20Hasan%2C%20I%20need%20assistance%20from%20Information%20Desk.`;
         whatsappLink.setAttribute('target', '_blank');
 
-        // Call link: use tel:
+        // Call link: use tel: protocol
         const callLink = document.getElementById('callBtn');
         callLink.href = `tel:${phoneNumber}`;
 
@@ -380,24 +461,23 @@
         igLink.href = instagramUrl;
         igLink.setAttribute('target', '_blank');
 
-        // (Optional) small improvement: if Call clicked on desktop, show a simple helper dialog
+        // Optional: For call button on desktop, give a friendly helper prompt.
         callLink.addEventListener('click', (e) => {
             const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
             if (!isMobile) {
                 e.preventDefault();
                 alert(`📞 Call ${phoneNumber}\n(On mobile this would open your dialer.)`);
-                // optionally still attempt
+                // still attempt after alert to be user-friendly
                 window.location.href = `tel:${phoneNumber}`;
             }
         });
 
-        // For all links we add subtle console info (non-intrusive, just for clarity)
-        const allContacts = [whatsappLink, callLink, websiteLink, fbLink, igLink];
-        allContacts.forEach(btn => {
+        // For developers / console logging (non-intrusive)
+        const allContactItems = [whatsappLink, callLink, websiteLink, fbLink, igLink];
+        allContactItems.forEach(btn => {
             btn.addEventListener('click', () => {
                 const platform = btn.querySelector('span')?.innerText || 'contact';
-                // Just a light console remark (no alert spam)
-                console.log(`✨ Opening ${platform} for Reazul Hasan`);
+                console.log(`✨ Opening ${platform} for Reazul Hasan (Information Desk)`);
             });
         });
     </script>

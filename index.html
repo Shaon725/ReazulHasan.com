@@ -15,7 +15,7 @@
             box-sizing: border-box;
         }
 
-        /* color format from requirements - pink theme, action buttons kept simple */
+        /* color format from requirements - pink theme */
         :root {
             --primary-pink: #d63384;
             --dark-pink: #a61e4d;
@@ -28,13 +28,15 @@
             --shadow: 0 4px 12px rgba(0,0,0,0.08);
             --transition: all 0.3s ease;
             
-            /* Brand Colors for social media */
+            /* Brand Colors */
             --whatsapp-green: #25D366;
             --facebook-blue: #1877f2;
             --instagram-gradient-start: #f58529;
             --instagram-gradient-mid: #dd2a7b;
             --instagram-gradient-end: #8134af;
             --call-teal: #34b7f1;
+            --save-green: #28a745;
+            --email-blue: #ea4335; /* Gmail-ish red but we use elegant blue for email icon */
         }
 
         body {
@@ -47,7 +49,7 @@
             padding: 1.5rem;
         }
 
-        /* Simple card - clean, minimal, uses pink color format */
+        /* Simple card */
         .info-card {
             max-width: 560px;
             width: 100%;
@@ -59,14 +61,13 @@
             border: 1px solid rgba(214, 51, 132, 0.15);
         }
 
-        /* subtle animation on hover */
         .info-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 24px rgba(0,0,0,0.12);
             border-color: var(--primary-pink);
         }
 
-        /* Profile section: photo + name + job */
+        /* Profile section */
         .profile-row {
             display: flex;
             align-items: center;
@@ -75,7 +76,6 @@
             flex-wrap: wrap;
         }
 
-        /* Avatar image container - simple with soft pink border */
         .avatar {
             flex-shrink: 0;
             width: 85px;
@@ -119,7 +119,6 @@
             transform: scale(1.02);
         }
 
-        /* name styling */
         .info-text h2 {
             font-size: 1.7rem;
             font-weight: 700;
@@ -128,7 +127,6 @@
             letter-spacing: -0.3px;
         }
 
-        /* job position badge */
         .job-position {
             display: inline-flex;
             align-items: center;
@@ -147,34 +145,33 @@
             color: var(--primary-pink);
         }
 
-        /* information desk tagline - ENLARGED NIYAZ INTERNATIONAL TEXT */
+        /* Enlarged Niyaz International text */
         .desk-tag {
             margin-top: 0.7rem;
-            font-size: 0.9rem;      /* increased from 0.75rem */
+            font-size: 0.9rem;
             color: var(--dark-gray);
             display: flex;
             align-items: center;
             gap: 8px;
             background: var(--light-gray);
             width: fit-content;
-            padding: 0.4rem 1.2rem;   /* slightly more padding for prominence */
+            padding: 0.4rem 1.2rem;
             border-radius: 30px;
         }
 
         .desk-tag i {
             color: var(--primary-pink);
-            font-size: 0.9rem;       /* icon larger to match */
+            font-size: 0.9rem;
         }
         
-        /* special styling for the company name to make it stand out even more */
         .desk-tag span {
-            font-weight: 700;          /* bolder */
-            font-size: 1rem;          /* explicitly larger */
-            color: var(--dark-pink);   /* subtle pink tint to emphasize company name */
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark-pink);
             letter-spacing: -0.2px;
         }
 
-        /* contact links - exactly WhatsApp, Call, Website, Facebook, Instagram (original 5 items) */
+        /* contact links - original 5 items (WhatsApp, Email(was Call), Website, Facebook, Instagram) */
         .contact-links {
             display: flex;
             flex-wrap: wrap;
@@ -211,7 +208,7 @@
             transition: var(--transition);
         }
 
-        /* Individual Brand Colors for WhatsApp, Facebook, Instagram */
+        /* Brand Colors for social & email */
         .contact-item.whatsapp i {
             color: var(--whatsapp-green);
         }
@@ -221,6 +218,19 @@
         }
         .contact-item.whatsapp:hover i,
         .contact-item.whatsapp:hover span {
+            color: var(--white);
+        }
+
+        /* Email button styling */
+        .contact-item.email i {
+            color: var(--email-blue);
+        }
+        .contact-item.email:hover {
+            background: var(--email-blue);
+            border-color: #c5221f;
+        }
+        .contact-item.email:hover i,
+        .contact-item.email:hover span {
             color: var(--white);
         }
 
@@ -261,18 +271,6 @@
             color: var(--white);
         }
 
-        .contact-item.call i {
-            color: var(--call-teal);
-        }
-        .contact-item.call:hover {
-            background: var(--primary-pink);
-            border-color: var(--dark-pink);
-        }
-        .contact-item.call:hover i,
-        .contact-item.call:hover span {
-            color: var(--white);
-        }
-
         .contact-item.website i {
             color: var(--dark-gray);
         }
@@ -290,7 +288,7 @@
             box-shadow: 0 6px 12px rgba(0,0,0,0.1);
         }
 
-        /* ========== SIMPLE ACTION BUTTONS (Two Call Buttons + Map) ========== */
+        /* Action buttons row for Call buttons (Personal + Office Call) - kept both for calling */
         .action-buttons {
             display: flex;
             flex-direction: row;
@@ -328,7 +326,6 @@
             color: var(--black);
         }
 
-        /* Simple Call Now button styling (consistent for both call buttons) */
         .action-call {
             background: #fff;
             border: 1px solid var(--primary-pink);
@@ -351,7 +348,6 @@
             color: var(--dark-pink);
         }
 
-        /* Simple Map button - neutral gray border with subtle hover */
         .action-map {
             background: #fff;
             border: 1px solid #dee2e6;
@@ -375,7 +371,53 @@
             color: var(--primary-pink);
         }
 
-        /* animation on page load */
+        /* Save Contact Button - Green */
+        .save-contact-container {
+            margin: 0.8rem 0 0.5rem 0;
+        }
+        
+        .save-contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            background: linear-gradient(105deg, var(--save-green) 0%, #1e7e34 100%);
+            border: none;
+            border-radius: 60px;
+            padding: 0.9rem 0.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            color: white;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+        
+        .save-contact-btn i {
+            font-size: 1.3rem;
+            color: white;
+        }
+        
+        .save-contact-btn span {
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .save-contact-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(105deg, #218838 0%, #155d27 100%);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .save-contact-btn:active {
+            transform: translateY(0);
+        }
+
+        /* animations */
         .info-card {
             animation: fadeSlideUp 0.45s ease-out;
         }
@@ -395,6 +437,10 @@
         }
         .action-call { animation-delay: 0.3s; }
         .action-map { animation-delay: 0.35s; }
+        .save-contact-btn {
+            animation: fadeSlideUp 0.4s ease backwards;
+            animation-delay: 0.4s;
+        }
 
         @keyframes fadeSlideUp {
             from {
@@ -418,7 +464,6 @@
             }
         }
 
-        /* assistant note with address */
         .assistant-note {
             font-size: 0.7rem;
             text-align: center;
@@ -450,7 +495,7 @@
                 margin-right: auto;
             }
             .desk-tag span {
-                font-size: 0.9rem;  /* keep larger even on mobile */
+                font-size: 0.9rem;
             }
             .job-position {
                 margin-left: auto;
@@ -469,6 +514,12 @@
             .action-btn {
                 padding: 0.7rem 0.5rem;
             }
+            .save-contact-btn {
+                padding: 0.8rem 0.5rem;
+            }
+            .save-contact-btn span {
+                font-size: 0.9rem;
+            }
         }
 
         @media (max-width: 380px) {
@@ -483,10 +534,9 @@
 </head>
 <body>
     <div class="info-card">
-        <!-- Profile row: image + name + job position -->
+        <!-- Profile row -->
         <div class="profile-row">
             <div class="avatar">
-                <!-- Professional portrait of Reazul Hasan (reliable demo image) -->
                 <img src="https://www.image2url.com/r2/default/images/1777873036055-2bca7139-f4fc-4064-9a5b-a3a7b674bee3.jpg" 
                      alt="Reazul Hasan profile picture">
             </div>
@@ -495,53 +545,57 @@
                 <div class="job-position">
                     <i class="fas fa-user-tie"></i> Head of Operations and Facilities
                 </div>
-                <!-- ENLARGED "Niyaz International" text, now bigger and bolder -->
                 <div class="desk-tag">
                     <i class="fas fa-building"></i> 
-                    <span>Niyaz International LLC</span>
+                    <span>Niyaz International</span>
                 </div>
             </div>
         </div>
 
-        <!-- Contact options: WhatsApp, Call, Website, Facebook, Instagram with brand colors -->
+        <!-- Contact options: WhatsApp, EMAIL (replaced Call Office), Website, Facebook, Instagram -->
         <div class="contact-links">
+            <!-- WhatsApp -->
             <a href="#" class="contact-item whatsapp" id="whatsappBtn">
                 <i class="fab fa-whatsapp"></i>
                 <span>WhatsApp</span>
             </a>
-            <a href="#" class="contact-item call" id="callBtn">
-                <i class="fas fa-phone-alt"></i>
-                <span>Call (Office)</span>
+            <!-- EMAIL BUTTON (formerly Call Office) - now triggers email composer -->
+            <a href="#" class="contact-item email" id="emailBtn">
+                <i class="fas fa-envelope"></i>
+                <span>Email</span>
             </a>
+            <!-- Website -->
             <a href="#" class="contact-item website" id="websiteBtn">
                 <i class="fas fa-globe"></i>
                 <span>Website</span>
             </a>
+            <!-- Facebook -->
             <a href="#" class="contact-item facebook" id="facebookBtn">
                 <i class="fab fa-facebook-f"></i>
                 <span>Facebook</span>
             </a>
+            <!-- Instagram -->
             <a href="#" class="contact-item instagram" id="instagramBtn">
                 <i class="fab fa-instagram"></i>
                 <span>Instagram</span>
             </a>
         </div>
 
-        <!-- ========== TWO SIMPLE CALL BUTTONS with distinct numbers ========== -->
+        <!-- Two Call Buttons (Personal + Office) - these remain call-focused -->
         <div class="action-buttons">
-            <!-- Call Personal Button (Mobile) -->
             <a href="#" class="action-btn action-call" id="actionCallPersonalBtn">
-                <span>📱</span>
+                <svg xmlns="http://www.w3.org/2000/svg" height="40" viewBox="0 0 24 24" width="40" fill="#000">
+                     <path d="M7 2C5.9 2 5 2.9 5 4v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H7zm5 19c-.83 0-1.5-.67-1.5-1.5S11.17 18 12 18s1.5.67 1.5 1.5S12.83 21 12 21zm5-4H7V5h10v12z"/>
+                </svg>
                 <span>GSM</span>
             </a>
-            <!-- Call Office Button (Landline/Office) -->
             <a href="#" class="action-btn action-call" id="actionCallOfficeBtn">
                 <i class="fas fa-phone-alt"></i>
                 <span>Office</span>
             </a>
         </div>
         
-        <!-- Map button - second row -->
+        <!-- Map button row -->
         <div class="action-buttons" style="margin-top: 0.2rem;">
             <a href="#" class="action-btn action-map" id="mapBtn" style="flex: 1;">
                 <i class="fas fa-map-marker-alt"></i>
@@ -549,68 +603,75 @@
             </a>
         </div>
 
-        <!-- Address / info bar (full office address) -->
+        <!-- SAVE CONTACT BUTTON - vCard -->
+        <div class="save-contact-container">
+            <button class="save-contact-btn" id="saveContactBtn">
+                <i class="fas fa-address-card"></i>
+                <span>Save Contact (vCard)</span>
+                <i class="fas fa-download"></i>
+            </button>
+        </div>
+
+        <!-- Address info -->
         <div class="assistant-note">
-            <i class="fas fa-map-pin"></i> Darcom Tower 7th floor, Office No- 710, Al Azaiba South, Muscat, Sultanate Of Oman
+            <i class="fas fa-map"></i> Darcom Business Tower.7th Floor, Office No.710.South Al Azaiba, Jami Al Akber Street.Muscat, Sultanate of Oman.
         </div>
     </div>
 
     <script>
-        // ======================= TWO DISTINCT PHONE NUMBERS =======================
-        // Personal / Direct Mobile Number (for Call Personal button)
-        const personalPhoneNumber = "+96877171412";     // Main mobile number for Reazul
-        
-        // Office / Landline or second contact number (for Call Office button)
-        const officePhoneNumber = "+96824200000";       // Official office line (Niyaz International)
-        
-        // Website & Social Links
-        const websiteUrl = "https://niyazinternational.com/";   
+        // ======================= CONTACT INFORMATION =======================
+        // Personal / Direct Mobile Number
+        const personalPhoneNumber = "+96877171412";
+        // Office / Landline Number
+        const officePhoneNumber = "+96824200000";
+        // Email Address for Reazul Hasan
+        const emailAddress = "reazul.hasan@niyazinternational.com";
+        // Full name as per contact
+        const fullName = "Reazul Hasan";
+        // Job Title
+        const jobTitle = "Head of Operations and Facilities";
+        // Company
+        const company = "Niyaz International";
+        // Website
+        const websiteUrl = "https://niyazinternational.com/";
+        // Social URLs
         const facebookUrl = "https://www.facebook.com/p/Niyaz-International-100094974616420/";
         const instagramUrl = "https://www.instagram.com/niyaz_international_llc";
         
-        // Full address used for Google Maps
+        // Address details for vCard & map
         const officeAddress = "Darcom Tower 7th floor, Office No- 710, Al Azaiba South, Muscat, Sultanate Of Oman";
         const encodedAddress = encodeURIComponent(officeAddress);
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
         
-        // ---------- ORIGINAL CONTACT LINKS (preserved with updated labels) ----------
-        // WhatsApp link (uses personal number for direct communication)
+        // ---------- CONTACT LINKS ----------
+        // WhatsApp (Personal number)
         const whatsappLink = document.getElementById('whatsappBtn');
         whatsappLink.href = `https://wa.me/${personalPhoneNumber.replace(/[^0-9]/g, '')}?text=Hello%20Reazul%20Hasan%2C%20I%20need%20assistance%20from%20Information%20Desk.`;
         whatsappLink.setAttribute('target', '_blank');
         
-        // Original Call button from contact row (now labeled "Call (Office)" — uses office number)
-        const callLink = document.getElementById('callBtn');
-        callLink.href = `tel:${officePhoneNumber}`;
+        // EMAIL BUTTON: now opens default mail client with prefilled subject/body
+        const emailBtn = document.getElementById('emailBtn');
+        const emailSubject = encodeURIComponent(`Inquiry for ${fullName} - ${company}`);
+        const emailBody = encodeURIComponent(`Dear ${fullName},\n\nI came across your information desk and would like to get in touch.\n\nBest regards,`);
+        emailBtn.href = `mailto:${emailAddress}?subject=${emailSubject}&body=${emailBody}`;
+        emailBtn.setAttribute('target', '_blank'); // opens mail app
         
-        // Website link
+        // Website
         const websiteLink = document.getElementById('websiteBtn');
         websiteLink.href = websiteUrl;
         websiteLink.setAttribute('target', '_blank');
         
-        // Facebook link
+        // Facebook
         const fbLink = document.getElementById('facebookBtn');
         fbLink.href = facebookUrl;
         fbLink.setAttribute('target', '_blank');
         
-        // Instagram link
+        // Instagram
         const igLink = document.getElementById('instagramBtn');
         igLink.href = instagramUrl;
         igLink.setAttribute('target', '_blank');
         
-        // Office call button (contact row) with desktop fallback
-        callLink.addEventListener('click', (e) => {
-            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-            if (!isMobile) {
-                e.preventDefault();
-                alert(`📞 Call Office: ${officePhoneNumber}\n(On mobile this will open your dialer.)`);
-                window.location.href = `tel:${officePhoneNumber}`;
-            }
-        });
-        
-        // ========== TWO CALL BUTTONS WITH DIFFERENT NUMBERS ==========
-        
-        // 1. CALL PERSONAL BUTTON (Direct line to Reazul Hasan)
+        // Call Personal Button
         const actionCallPersonalBtn = document.getElementById('actionCallPersonalBtn');
         actionCallPersonalBtn.href = `tel:${personalPhoneNumber}`;
         actionCallPersonalBtn.addEventListener('click', (e) => {
@@ -619,12 +680,10 @@
                 e.preventDefault();
                 alert(`📞 Call Personal (Reazul Hasan): ${personalPhoneNumber}\nClick OK to open dialer.`);
                 window.location.href = `tel:${personalPhoneNumber}`;
-            } else {
-                console.log("Opening dialer for personal number");
             }
         });
         
-        // 2. CALL OFFICE BUTTON (Official Niyaz International Office Line)
+        // Call Office Button
         const actionCallOfficeBtn = document.getElementById('actionCallOfficeBtn');
         actionCallOfficeBtn.href = `tel:${officePhoneNumber}`;
         actionCallOfficeBtn.addEventListener('click', (e) => {
@@ -633,37 +692,79 @@
                 e.preventDefault();
                 alert(`📞 Call Office (Niyaz International): ${officePhoneNumber}\nClick OK to open dialer.`);
                 window.location.href = `tel:${officePhoneNumber}`;
-            } else {
-                console.log("Opening dialer for office number");
             }
         });
         
-        // ========== MAP BUTTON (Location) ==========
+        // Map Button
         const mapBtn = document.getElementById('mapBtn');
         mapBtn.href = mapsUrl;
         mapBtn.setAttribute('target', '_blank');
         
-        mapBtn.addEventListener('click', () => {
-            console.log("📍 Location: Opening Google Maps with office address: " + officeAddress);
+        // ========== SAVE CONTACT: vCard GENERATION ==========
+        function generateVCard() {
+            const phonePersonal = personalPhoneNumber;
+            const phoneOffice = officePhoneNumber;
+            const formattedAddress = officeAddress.replace(/[,;]/g, '\\,');
+            
+            let vCardData = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                `FN:${fullName}`,
+                `N:${fullName.split(' ').slice(1).join(' ')};${fullName.split(' ')[0]};;;`,
+                `ORG:${company}`,
+                `TITLE:${jobTitle}`,
+                `TEL;TYPE=WORK,VOICE:${phoneOffice}`,
+                `TEL;TYPE=CELL,VOICE:${phonePersonal}`,
+                `EMAIL;TYPE=WORK:${emailAddress}`,
+                `ADR;TYPE=WORK:;;${formattedAddress};;;Oman`,
+                `URL;TYPE=WORK:${websiteUrl}`,
+                "END:VCARD"
+            ].join("\r\n");
+            
+            return vCardData;
+        }
+        
+        function downloadVCard() {
+            const vcardContent = generateVCard();
+            const blob = new Blob([vcardContent], { type: "text/vcard" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Reazul_Hasan_Contact.vcf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            console.log("✅ vCard downloaded");
+        }
+        
+        const saveContactBtn = document.getElementById('saveContactBtn');
+        saveContactBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            try {
+                downloadVCard();
+                alert("✅ Contact saved!\n\nvCard file (Reazul_Hasan_Contact.vcf) has been downloaded.\nOpen it to add to your contacts.");
+            } catch (err) {
+                console.error("Error generating vCard:", err);
+                alert("Could not generate contact file. Please try again.");
+            }
         });
         
-        // Additional logging for analytics / debugging (non-intrusive)
-        const allInteractiveElements = [
-            whatsappLink, callLink, websiteLink, fbLink, igLink, 
-            actionCallPersonalBtn, actionCallOfficeBtn, mapBtn
+        // Additional logging
+        const allInteractive = [
+            whatsappLink, emailBtn, websiteLink, fbLink, igLink,
+            actionCallPersonalBtn, actionCallOfficeBtn, mapBtn, saveContactBtn
         ];
-        
-        allInteractiveElements.forEach(btn => {
+        allInteractive.forEach(btn => {
             if (btn) {
                 btn.addEventListener('click', () => {
-                    const label = btn.querySelector('span')?.innerText || btn.innerText || 'button';
-                    console.log(`📋 InfoDesk: Accessing ${label} for Reazul Hasan`);
+                    const label = btn.querySelector('span')?.innerText || btn.innerText || btn.id || 'button';
+                    console.log(`📋 InfoDesk: Accessing ${label}`);
                 });
             }
         });
         
-        // Confirm successful enlargement of company name
-        console.log("✅ Niyaz International text has been enlarged and styled for prominence");
+        console.log("✨ Updated: 'Call (Office)' replaced with 'Email' button. Save Contact includes both phone numbers & email.");
     </script>
 </body>
 </html>

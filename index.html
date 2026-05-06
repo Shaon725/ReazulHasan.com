@@ -36,7 +36,9 @@
             --instagram-gradient-end: #8134af;
             --call-teal: #34b7f1;
             --save-green: #28a745;
-            --email-blue: #ea4335; /* Gmail-ish red but we use elegant blue for email icon */
+            --email-red: #ea4335;
+            --office-purple: #8e44ad;
+            --location-teal: #1abc9c;
         }
 
         body {
@@ -145,303 +147,449 @@
             color: var(--primary-pink);
         }
 
-        /* Enlarged Niyaz International text */
+        /* Enlarged Niyaz International text - INCREASED SIZE */
         .desk-tag {
             margin-top: 0.7rem;
-            font-size: 0.9rem;
+            font-size: 1.1rem;      /* increased from 0.9rem */
             color: var(--dark-gray);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;               /* slightly more gap for balance */
             background: var(--light-gray);
             width: fit-content;
-            padding: 0.4rem 1.2rem;
-            border-radius: 30px;
+            padding: 0.5rem 1.4rem;  /* increased padding for larger presence */
+            border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
 
         .desk-tag i {
             color: var(--primary-pink);
-            font-size: 0.9rem;
+            font-size: 1.1rem;       /* icon larger to match text */
         }
         
         .desk-tag span {
-            font-weight: 700;
-            font-size: 1rem;
+            font-weight: 800;         /* extra bold for maximum impact */
+            font-size: 1.25rem;      /* significantly larger than before */
             color: var(--dark-pink);
             letter-spacing: -0.2px;
+            background: linear-gradient(135deg, var(--dark-pink) 0%, var(--primary-pink) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: var(--dark-pink);
+            transition: all 0.2s ease;
+        }
+        
+        .desk-tag:hover span {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--dark-pink) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: var(--primary-pink);
+            transform: scale(1.01);
         }
 
-        /* contact links - original 5 items (WhatsApp, Email(was Call), Website, Facebook, Instagram) */
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 0.8rem;
-            margin: 1.5rem 0 1rem 0;
-        }
-
-        .contact-item {
-            flex: 1;
-            min-width: 68px;
-            background: var(--light-gray);
-            border-radius: 60px;
-            padding: 0.6rem 0.2rem;
-            display: flex;
+        /* ============================================
+           BUTTON SYSTEM - FULLY FIXED ANIMATIONS
+           All buttons (standard + small) have consistent, smooth animations
+           ============================================ */
+        
+        /* Base button styles - ALL buttons share these animation properties */
+        .btn, .btn-small {
+            display: inline-flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
+            background: var(--light-gray);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
             text-decoration: none;
-            transition: var(--transition);
-            border: 1px solid transparent;
+            cursor: pointer;
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            gap: 6px;
+            outline: none;
         }
-
-        .contact-item i {
+        
+        /* Standard size for top row */
+        .btn {
+            padding: 0.7rem 0.2rem;
+            min-width: 70px;
+        }
+        
+        .btn i {
             font-size: 1.5rem;
-            color: var(--dark-gray);
-            transition: var(--transition);
+            transition: transform 0.25s ease, color 0.2s ease, filter 0.2s ease;
+            line-height: 1;
         }
-
-        .contact-item span {
+        
+        .btn span {
             font-size: 0.7rem;
             font-weight: 500;
-            color: var(--dark-gray);
-            transition: var(--transition);
+            transition: color 0.2s ease, transform 0.2s ease;
+            letter-spacing: -0.1px;
+            text-align: center;
+            line-height: 1.2;
         }
-
-        /* Brand Colors for social & email */
-        .contact-item.whatsapp i {
-            color: var(--whatsapp-green);
+        
+        /* SMALL BUTTON VARIANT - GSM, Office, Location, Save Contact */
+        .btn-small {
+            padding: 0.48rem 0.2rem;
+            min-width: 62px;
+            gap: 5px;
         }
-        .contact-item.whatsapp:hover {
-            background: var(--whatsapp-green);
-            border-color: #128C7E;
+        
+        .btn-small i {
+            font-size: 1.25rem;
+            transition: transform 0.25s ease, color 0.2s ease, filter 0.2s ease;
+            line-height: 1;
         }
-        .contact-item.whatsapp:hover i,
-        .contact-item.whatsapp:hover span {
-            color: var(--white);
+        
+        .btn-small span {
+            font-size: 0.62rem;
+            font-weight: 500;
+            transition: color 0.2s ease, transform 0.2s ease;
+            letter-spacing: -0.1px;
+            text-align: center;
+            line-height: 1.2;
         }
-
-        /* Email button styling */
-        .contact-item.email i {
-            color: var(--email-blue);
+        
+        button.btn, button.btn-small {
+            background: var(--light-gray);
+            border: 1px solid rgba(0,0,0,0.05);
+            width: 100%;
         }
-        .contact-item.email:hover {
-            background: var(--email-blue);
-            border-color: #c5221f;
+        
+        /* ========== RIPPLE EFFECT ========== */
+        .btn::before, .btn-small::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.2) 100%);
+            transform: translate(-50%, -50%);
+            transition: width 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.2), height 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            pointer-events: none;
+            z-index: 0;
         }
-        .contact-item.email:hover i,
-        .contact-item.email:hover span {
-            color: var(--white);
+        
+        .btn:hover::before, .btn-small:hover::before {
+            width: 280%;
+            height: 280%;
         }
-
-        .contact-item.facebook i {
-            color: var(--facebook-blue);
+        
+        /* ========== SHIMMER / SWEEP EFFECT ========== */
+        .btn::after, .btn-small::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255,255,255,0.4) 50%, 
+                transparent 100%);
+            transition: left 0.55s cubic-bezier(0.2, 0.8, 0.4, 1);
+            pointer-events: none;
+            z-index: 0;
         }
-        .contact-item.facebook:hover {
-            background: var(--facebook-blue);
-            border-color: #0e5ec7;
+        
+        .btn:hover::after, .btn-small:hover::after {
+            left: 120%;
         }
-        .contact-item.facebook:hover i,
-        .contact-item.facebook:hover span {
-            color: var(--white);
+        
+        /* ========== HOVER LIFT, ICON BOUNCE, TEXT SCALE ========== */
+        .btn:hover, .btn-small:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
         }
-
-        .contact-item.instagram i {
+        
+        .btn:hover i, .btn-small:hover i {
+            transform: scale(1.15) translateY(-2px);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        .btn:hover span, .btn-small:hover span {
+            transform: translateY(1px);
+            font-weight: 600;
+        }
+        
+        /* ========== ACTIVE / CLICK FEEDBACK ========== */
+        .btn:active, .btn-small:active {
+            transform: translateY(2px) scale(0.97);
+            transition: transform 0.06s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* ========== FOCUS STATE FOR ACCESSIBILITY ========== */
+        .btn:focus-visible, .btn-small:focus-visible {
+            outline: 2px solid var(--primary-pink);
+            outline-offset: 2px;
+        }
+        
+        /* ========== BRAND SPECIFIC COLORS (Top Row) ========== */
+        .btn-whatsapp i { color: var(--whatsapp-green); }
+        .btn-whatsapp:hover { background: var(--whatsapp-green); border-color: #128C7E; box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);}
+        .btn-whatsapp:hover i, .btn-whatsapp:hover span { color: white; }
+        
+        .btn-email i { color: var(--email-red); }
+        .btn-email:hover { background: var(--email-red); border-color: #c5221f; box-shadow: 0 6px 16px rgba(234, 67, 53, 0.35);}
+        .btn-email:hover i, .btn-email:hover span { color: white; }
+        
+        .btn-website i { color: var(--dark-gray); }
+        .btn-website:hover { background: var(--primary-pink); border-color: var(--dark-pink); box-shadow: 0 6px 16px rgba(214, 51, 132, 0.4);}
+        .btn-website:hover i, .btn-website:hover span { color: white; }
+        
+        .btn-facebook i { color: var(--facebook-blue); }
+        .btn-facebook:hover { background: var(--facebook-blue); border-color: #0e5ec7; box-shadow: 0 6px 16px rgba(24, 119, 242, 0.35);}
+        .btn-facebook:hover i, .btn-facebook:hover span { color: white; }
+        
+        .btn-instagram i {
             background: radial-gradient(circle at 30% 110%, var(--instagram-gradient-start) 0%, var(--instagram-gradient-mid) 50%, var(--instagram-gradient-end) 100%);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
         }
         @supports not (background-clip: text) {
-            .contact-item.instagram i {
-                color: #dd2a7b;
-            }
+            .btn-instagram i { color: #dd2a7b; }
         }
-        .contact-item.instagram:hover {
+        .btn-instagram:hover {
             background: linear-gradient(135deg, var(--instagram-gradient-start), var(--instagram-gradient-mid), var(--instagram-gradient-end));
             border-color: #c13584;
+            box-shadow: 0 6px 16px rgba(221, 42, 123, 0.4);
         }
-        .contact-item.instagram:hover i {
+        .btn-instagram:hover i {
             background: white;
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
         }
-        .contact-item.instagram:hover span {
-            color: var(--white);
+        .btn-instagram:hover span { color: white; }
+        
+        /* ========== SMALL BUTTONS BRAND COLORS (GSM, Office, Location, Save) ========== */
+        .btn-gsm i { color: var(--call-teal); }
+        .btn-gsm:hover { background: #128C7E; border-color: #0e6e5e; box-shadow: 0 6px 16px rgba(52, 183, 241, 0.4);}
+        .btn-gsm:hover i, .btn-gsm:hover span { color: white; }
+        
+        .btn-office i { color: var(--office-purple); }
+        .btn-office:hover { background: var(--office-purple); border-color: #6c3483; box-shadow: 0 6px 16px rgba(142, 68, 173, 0.4);}
+        .btn-office:hover i, .btn-office:hover span { color: white; }
+        
+        .btn-location i { color: var(--location-teal); }
+        .btn-location:hover { background: var(--location-teal); border-color: #16a085; box-shadow: 0 6px 16px rgba(26, 188, 156, 0.45);}
+        .btn-location:hover i, .btn-location:hover span { color: white; }
+        
+        .btn-save i { color: var(--save-green); }
+        .btn-save span { color: #155724; font-weight: 600; }
+        .btn-save:hover { background: var(--save-green); border-color: #1e7e34; box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);}
+        .btn-save:hover i, .btn-save:hover span { color: white; }
+        
+        /* Subtle pulse animation for Save Contact button */
+        .btn-save {
+            animation: gentleGlowPulse 2.2s infinite ease-in-out;
         }
-
-        .contact-item.website i {
-            color: var(--dark-gray);
+        
+        @keyframes gentleGlowPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.2);
+                border-color: rgba(40, 167, 69, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.3);
+                border-color: rgba(40, 167, 69, 0.25);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+                border-color: rgba(40, 167, 69, 0);
+            }
         }
-        .contact-item.website:hover {
-            background: var(--primary-pink);
-            border-color: var(--dark-pink);
-        }
-        .contact-item.website:hover i,
-        .contact-item.website:hover span {
-            color: var(--white);
-        }
-
-        .contact-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-        }
-
-        /* Action buttons row for Call buttons (Personal + Office Call) - kept both for calling */
-        .action-buttons {
+        
+        /* ========== BUTTON ROWS LAYOUT ========== */
+        .button-row {
             display: flex;
-            flex-direction: row;
-            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
             margin: 1.2rem 0 0.8rem 0;
         }
-
-        .action-btn {
+        
+        .button-row .btn, .button-row .btn-small {
             flex: 1;
+        }
+        
+        .button-row-small {
             display: flex;
-            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 0.8rem 0;
+        }
+        
+        .button-row-small .btn-small {
+            flex: 1;
+        }
+        
+        /* ========== ENLARGED ADDRESS FOOTER - BOLD & PINK COLOR (matching Niyaz International) ========== */
+        .assistant-note {
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 1.4rem;
+            border-top: 1px solid var(--medium-gray);
+            padding-top: 1.1rem;
+            display: flex;
             justify-content: center;
             gap: 10px;
-            background: var(--white);
-            border-radius: 60px;
-            padding: 0.8rem 0.5rem;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            border: 1px solid var(--medium-gray);
-            cursor: pointer;
-            color: var(--black);
-        }
-
-        .action-btn i {
-            font-size: 1.2rem;
-            transition: var(--transition);
-            color: var(--dark-gray);
-        }
-
-        .action-btn span {
-            font-weight: 600;
-            letter-spacing: -0.2px;
-            color: var(--black);
-        }
-
-        .action-call {
-            background: #fff;
-            border: 1px solid var(--primary-pink);
-            color: var(--primary-pink);
-        }
-        .action-call i {
-            color: var(--primary-pink);
-        }
-        .action-call span {
-            color: var(--primary-pink);
-        }
-        .action-call:hover {
-            background: var(--light-pink);
-            border-color: var(--dark-pink);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(214, 51, 132, 0.1);
-        }
-        .action-call:hover i,
-        .action-call:hover span {
-            color: var(--dark-pink);
-        }
-
-        .action-map {
-            background: #fff;
-            border: 1px solid #dee2e6;
-        }
-        .action-map i {
-            color: #5a626e;
-        }
-        .action-map span {
-            color: #2c3e50;
-        }
-        .action-map:hover {
-            background: #f1f3f5;
-            border-color: #adb5bd;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-        }
-        .action-map:hover i {
-            color: var(--primary-pink);
-        }
-        .action-map:hover span {
-            color: var(--primary-pink);
-        }
-
-        /* Save Contact Button - Green */
-        .save-contact-container {
-            margin: 0.8rem 0 0.5rem 0;
+            flex-wrap: wrap;
+            font-weight: 500;
+            line-height: 1.4;
+            background: rgba(248, 215, 218, 0.2);
+            border-radius: 20px;
+            padding-bottom: 0.6rem;
+            padding-left: 0.4rem;
+            padding-right: 0.4rem;
+            transition: all 0.2s ease;
         }
         
-        .save-contact-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            background: linear-gradient(105deg, var(--save-green) 0%, #1e7e34 100%);
-            border: none;
-            border-radius: 60px;
-            padding: 0.9rem 0.5rem;
-            text-decoration: none;
-            font-weight: 700;
+        .assistant-note i {
+            color: var(--primary-pink);
             font-size: 1rem;
-            transition: var(--transition);
-            cursor: pointer;
-            color: white;
-            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+            transition: transform 0.2s ease;
+            margin-top: 3px;
         }
         
-        .save-contact-btn i {
-            font-size: 1.3rem;
-            color: white;
+        .assistant-note:hover i {
+            transform: translateX(3px);
         }
         
-        .save-contact-btn span {
-            font-weight: 700;
-            letter-spacing: -0.2px;
-            color: white;
-            font-size: 1rem;
+        /* LOCATION TEXT STYLES - PINK like Niyaz International */
+        .address-text {
+            font-size: 0.9rem;
+            font-weight: 800 !important;
+            color: var(--dark-pink) !important;
+            letter-spacing: 0.01em;
+            background: transparent;
+            text-shadow: 0 0.2px 0 rgba(166,30,77,0.1);
+            transition: color 0.2s ease, text-decoration 0.2s;
+            word-break: break-word;
+            display: inline-block;
         }
         
-        .save-contact-btn:hover {
-            transform: translateY(-3px);
-            background: linear-gradient(105deg, #218838 0%, #155d27 100%);
-            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        /* subtle hover effect on address */
+        .assistant-note:hover .address-text {
+            color: var(--primary-pink) !important;
+            text-decoration: underline;
+            text-decoration-thickness: 1.5px;
+            text-underline-offset: 3px;
+            text-decoration-color: var(--primary-pink);
         }
         
-        .save-contact-btn:active {
-            transform: translateY(0);
+        .assistant-note span.address-text {
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
         }
-
-        /* animations */
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 520px) {
+            .info-card {
+                padding: 1.4rem;
+            }
+            .profile-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+            .desk-tag, .job-position {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            /* responsive scaling for Niyaz International text */
+            .desk-tag span {
+                font-size: 1.1rem;
+            }
+            .desk-tag i {
+                font-size: 1rem;
+            }
+            .desk-tag {
+                padding: 0.4rem 1.2rem;
+            }
+            .btn i {
+                font-size: 1.3rem;
+            }
+            .btn span {
+                font-size: 0.65rem;
+            }
+            .btn {
+                padding: 0.6rem 0.15rem;
+                min-width: 65px;
+            }
+            .btn-small i {
+                font-size: 1.1rem;
+            }
+            .btn-small span {
+                font-size: 0.55rem;
+            }
+            .btn-small {
+                padding: 0.42rem 0.15rem;
+                min-width: 56px;
+                gap: 4px;
+            }
+            .button-row, .button-row-small {
+                gap: 0.6rem;
+            }
+            .assistant-note {
+                font-size: 0.75rem;
+                gap: 6px;
+            }
+            .address-text {
+                font-size: 0.82rem;
+                font-weight: 800;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .btn span {
+                font-size: 0.6rem;
+            }
+            .btn {
+                min-width: 58px;
+            }
+            .btn-small span {
+                font-size: 0.5rem;
+            }
+            .btn-small {
+                min-width: 52px;
+            }
+            .address-text {
+                font-size: 0.76rem;
+            }
+            .desk-tag span {
+                font-size: 1rem;
+            }
+        }
+        
+        /* ========== ENTRY ANIMATIONS (Staggered fade-in) ========== */
         .info-card {
             animation: fadeSlideUp 0.45s ease-out;
         }
-
-        .contact-item {
-            animation: fadeInScale 0.3s ease backwards;
+        
+        .btn, .btn-small {
+            animation: fadeInScale 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2) backwards;
         }
-
-        .contact-item:nth-child(1) { animation-delay: 0.05s; }
-        .contact-item:nth-child(2) { animation-delay: 0.1s; }
-        .contact-item:nth-child(3) { animation-delay: 0.15s; }
-        .contact-item:nth-child(4) { animation-delay: 0.2s; }
-        .contact-item:nth-child(5) { animation-delay: 0.25s; }
-
-        .action-btn {
-            animation: fadeSlideUp 0.4s ease backwards;
-        }
-        .action-call { animation-delay: 0.3s; }
-        .action-map { animation-delay: 0.35s; }
-        .save-contact-btn {
-            animation: fadeSlideUp 0.4s ease backwards;
-            animation-delay: 0.4s;
-        }
-
+        
+        .btn:nth-child(1) { animation-delay: 0.02s; }
+        .btn:nth-child(2) { animation-delay: 0.06s; }
+        .btn:nth-child(3) { animation-delay: 0.1s; }
+        .btn:nth-child(4) { animation-delay: 0.14s; }
+        .btn:nth-child(5) { animation-delay: 0.18s; }
+        .button-row .btn-small:nth-child(1) { animation-delay: 0.22s; }
+        .button-row .btn-small:nth-child(2) { animation-delay: 0.26s; }
+        .button-row-small .btn-small:nth-child(1) { animation-delay: 0.30s; }
+        .button-row-small .btn-small:nth-child(2) { animation-delay: 0.34s; }
+        
         @keyframes fadeSlideUp {
             from {
                 opacity: 0;
@@ -452,7 +600,7 @@
                 transform: translateY(0);
             }
         }
-
+        
         @keyframes fadeInScale {
             from {
                 opacity: 0;
@@ -463,78 +611,11 @@
                 transform: scale(1);
             }
         }
-
-        .assistant-note {
-            font-size: 0.7rem;
-            text-align: center;
-            margin-top: 1.2rem;
-            color: var(--dark-gray);
-            border-top: 1px solid var(--medium-gray);
-            padding-top: 0.9rem;
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .assistant-note i {
-            color: var(--primary-pink);
-        }
-
-        @media (max-width: 480px) {
-            .info-card {
-                padding: 1.4rem;
-            }
-            .profile-row {
-                flex-direction: column;
-                text-align: center;
-                gap: 0.8rem;
-            }
-            .desk-tag {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .desk-tag span {
-                font-size: 0.9rem;
-            }
-            .job-position {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .contact-item i {
-                font-size: 1.3rem;
-            }
-            .contact-item span {
-                font-size: 0.65rem;
-            }
-            .action-buttons {
-                flex-direction: column;
-                gap: 0.8rem;
-            }
-            .action-btn {
-                padding: 0.7rem 0.5rem;
-            }
-            .save-contact-btn {
-                padding: 0.8rem 0.5rem;
-            }
-            .save-contact-btn span {
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 380px) {
-            .contact-item span {
-                font-size: 0.6rem;
-            }
-            .desk-tag span {
-                font-size: 0.85rem;
-            }
-        }
     </style>
 </head>
 <body>
     <div class="info-card">
-        <!-- Profile row -->
+        <!-- Profile section -->
         <div class="profile-row">
             <div class="avatar">
                 <img src="https://www.image2url.com/r2/default/images/1777873036055-2bca7139-f4fc-4064-9a5b-a3a7b674bee3.jpg" 
@@ -552,155 +633,130 @@
             </div>
         </div>
 
-        <!-- Contact options: WhatsApp, EMAIL (replaced Call Office), Website, Facebook, Instagram -->
-        <div class="contact-links">
-            <!-- WhatsApp -->
-            <a href="#" class="contact-item whatsapp" id="whatsappBtn">
+        <!-- ROW 1: Main Social & Web (Standard size with full animations) -->
+        <div class="button-row">
+            <a href="#" class="btn btn-whatsapp" id="whatsappBtn">
                 <i class="fab fa-whatsapp"></i>
                 <span>WhatsApp</span>
             </a>
-            <!-- EMAIL BUTTON (formerly Call Office) - now triggers email composer -->
-            <a href="#" class="contact-item email" id="emailBtn">
+            <a href="#" class="btn btn-email" id="emailBtn">
                 <i class="fas fa-envelope"></i>
                 <span>Email</span>
             </a>
-            <!-- Website -->
-            <a href="#" class="contact-item website" id="websiteBtn">
+            <a href="#" class="btn btn-website" id="websiteBtn">
                 <i class="fas fa-globe"></i>
                 <span>Website</span>
             </a>
-            <!-- Facebook -->
-            <a href="#" class="contact-item facebook" id="facebookBtn">
+            <a href="#" class="btn btn-facebook" id="facebookBtn">
                 <i class="fab fa-facebook-f"></i>
                 <span>Facebook</span>
             </a>
-            <!-- Instagram -->
-            <a href="#" class="contact-item instagram" id="instagramBtn">
+            <a href="#" class="btn btn-instagram" id="instagramBtn">
                 <i class="fab fa-instagram"></i>
                 <span>Instagram</span>
             </a>
         </div>
 
-        <!-- Two Call Buttons (Personal + Office) - these remain call-focused -->
-        <div class="action-buttons">
-            <a href="#" class="action-btn action-call" id="actionCallPersonalBtn">
-                <svg xmlns="http://www.w3.org/2000/svg" height="40" viewBox="0 0 24 24" width="40" fill="#000">
-                     <path d="M7 2C5.9 2 5 2.9 5 4v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H7zm5 19c-.83 0-1.5-.67-1.5-1.5S11.17 18 12 18s1.5.67 1.5 1.5S12.83 21 12 21zm5-4H7V5h10v12z"/>
-                </svg>
+        <!-- ROW 2: GSM + Office (Small buttons with fixed animations) -->
+        <div class="button-row">
+            <a href="#" class="btn-small btn-gsm" id="actionCallPersonalBtn">
+                <i class="fas fa-mobile-alt"></i>
                 <span>GSM</span>
             </a>
-            <a href="#" class="action-btn action-call" id="actionCallOfficeBtn">
+            <a href="#" class="btn-small btn-office" id="actionCallOfficeBtn">
                 <i class="fas fa-phone-alt"></i>
                 <span>Office</span>
             </a>
         </div>
-        
-        <!-- Map button row -->
-        <div class="action-buttons" style="margin-top: 0.2rem;">
-            <a href="#" class="action-btn action-map" id="mapBtn" style="flex: 1;">
-                <i class="fas fa-map-marker-alt"></i>
-                <span>Location / Directions</span>
-            </a>
-        </div>
 
-        <!-- SAVE CONTACT BUTTON - vCard -->
-        <div class="save-contact-container">
-            <button class="save-contact-btn" id="saveContactBtn">
+        <!-- ROW 3: Location + Save Contact (Small buttons with fixed animations) -->
+        <div class="button-row-small">
+            <a href="#" class="btn-small btn-location" id="mapBtn">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Location</span>
+            </a>
+            <button class="btn-small btn-save" id="saveContactBtn">
                 <i class="fas fa-address-card"></i>
-                <span>Save Contact (vCard)</span>
-                <i class="fas fa-download"></i>
+                <span>Save Contact</span>
+                <i class="fas fa-download" style="font-size: 0.9rem; margin-left: 2px;"></i>
             </button>
         </div>
 
-        <!-- Address info -->
+        <!-- Address footer - BOLD PINK LOCATION TEXT -->
         <div class="assistant-note">
-            <i class="fas fa-map"></i> Darcom Business Tower.7th Floor, Office No.710.South Al Azaiba, Jami Al Akber Street.Muscat, Sultanate of Oman.
+            <i class="fas fa-map"></i> 
+            <span class="address-text"><strong>Darcom Business Tower. 7th Floor, Office No.710. South Al Azaiba, Jami Al Akber Street. Muscat, Sultanate of Oman.</strong></span>
         </div>
     </div>
 
     <script>
         // ======================= CONTACT INFORMATION =======================
-        // Personal / Direct Mobile Number
         const personalPhoneNumber = "+96877171412";
-        // Office / Landline Number
         const officePhoneNumber = "+96824200000";
-        // Email Address for Reazul Hasan
-        const emailAddress = "reazul.hasan@niyazinternational.com";
-        // Full name as per contact
+        const emailAddress = "hasan@niyazinternational.com";
         const fullName = "Reazul Hasan";
-        // Job Title
         const jobTitle = "Head of Operations and Facilities";
-        // Company
         const company = "Niyaz International";
-        // Website
         const websiteUrl = "https://niyazinternational.com/";
-        // Social URLs
         const facebookUrl = "https://www.facebook.com/p/Niyaz-International-100094974616420/";
         const instagramUrl = "https://www.instagram.com/niyaz_international_llc";
         
-        // Address details for vCard & map
-        const officeAddress = "Darcom Tower 7th floor, Office No- 710, Al Azaiba South, Muscat, Sultanate Of Oman";
+        const officeAddress = "Darcom Business Tower. 7th Floor, Office No.710. South Al Azaiba, Jami Al Akber Street. Muscat, Sultanate of Oman.";
         const encodedAddress = encodeURIComponent(officeAddress);
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
         
-        // ---------- CONTACT LINKS ----------
-        // WhatsApp (Personal number)
+        // ---------- ROW 1: Social Actions ----------
         const whatsappLink = document.getElementById('whatsappBtn');
         whatsappLink.href = `https://wa.me/${personalPhoneNumber.replace(/[^0-9]/g, '')}?text=Hello%20Reazul%20Hasan%2C%20I%20need%20assistance%20from%20Information%20Desk.`;
         whatsappLink.setAttribute('target', '_blank');
         
-        // EMAIL BUTTON: now opens default mail client with prefilled subject/body
         const emailBtn = document.getElementById('emailBtn');
         const emailSubject = encodeURIComponent(`Inquiry for ${fullName} - ${company}`);
         const emailBody = encodeURIComponent(`Dear ${fullName},\n\nI came across your information desk and would like to get in touch.\n\nBest regards,`);
         emailBtn.href = `mailto:${emailAddress}?subject=${emailSubject}&body=${emailBody}`;
-        emailBtn.setAttribute('target', '_blank'); // opens mail app
+        emailBtn.setAttribute('target', '_blank');
         
-        // Website
         const websiteLink = document.getElementById('websiteBtn');
         websiteLink.href = websiteUrl;
         websiteLink.setAttribute('target', '_blank');
         
-        // Facebook
         const fbLink = document.getElementById('facebookBtn');
         fbLink.href = facebookUrl;
         fbLink.setAttribute('target', '_blank');
         
-        // Instagram
         const igLink = document.getElementById('instagramBtn');
         igLink.href = instagramUrl;
         igLink.setAttribute('target', '_blank');
         
-        // Call Personal Button
+        // ---------- ROW 2: Call Buttons with dialer handling ----------
         const actionCallPersonalBtn = document.getElementById('actionCallPersonalBtn');
         actionCallPersonalBtn.href = `tel:${personalPhoneNumber}`;
         actionCallPersonalBtn.addEventListener('click', (e) => {
             const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
             if (!isMobile) {
                 e.preventDefault();
-                alert(`📞 Call Personal (Reazul Hasan): ${personalPhoneNumber}\nClick OK to open dialer.`);
+                alert(`📞 Call Personal: ${personalPhoneNumber}`);
                 window.location.href = `tel:${personalPhoneNumber}`;
             }
         });
         
-        // Call Office Button
         const actionCallOfficeBtn = document.getElementById('actionCallOfficeBtn');
         actionCallOfficeBtn.href = `tel:${officePhoneNumber}`;
         actionCallOfficeBtn.addEventListener('click', (e) => {
             const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
             if (!isMobile) {
                 e.preventDefault();
-                alert(`📞 Call Office (Niyaz International): ${officePhoneNumber}\nClick OK to open dialer.`);
+                alert(`📞 Call Office: ${officePhoneNumber}`);
                 window.location.href = `tel:${officePhoneNumber}`;
             }
         });
         
-        // Map Button
+        // ---------- ROW 3: Location + Save Contact ----------
         const mapBtn = document.getElementById('mapBtn');
         mapBtn.href = mapsUrl;
         mapBtn.setAttribute('target', '_blank');
         
-        // ========== SAVE CONTACT: vCard GENERATION ==========
+        // vCard generation
         function generateVCard() {
             const phonePersonal = personalPhoneNumber;
             const phoneOffice = officePhoneNumber;
@@ -735,7 +791,6 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            console.log("✅ vCard downloaded");
         }
         
         const saveContactBtn = document.getElementById('saveContactBtn');
@@ -743,28 +798,23 @@
             e.preventDefault();
             try {
                 downloadVCard();
-                alert("✅ Contact saved!\n\nvCard file (Reazul_Hasan_Contact.vcf) has been downloaded.\nOpen it to add to your contacts.");
+                alert("✅ Contact saved! vCard file downloaded.");
             } catch (err) {
-                console.error("Error generating vCard:", err);
-                alert("Could not generate contact file. Please try again.");
+                console.error("Error:", err);
+                alert("⚠️ Could not generate contact file.");
             }
         });
         
-        // Additional logging
-        const allInteractive = [
-            whatsappLink, emailBtn, websiteLink, fbLink, igLink,
-            actionCallPersonalBtn, actionCallOfficeBtn, mapBtn, saveContactBtn
-        ];
-        allInteractive.forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', () => {
-                    const label = btn.querySelector('span')?.innerText || btn.innerText || btn.id || 'button';
-                    console.log(`📋 InfoDesk: Accessing ${label}`);
-                });
-            }
+        // Log all interactions for debugging
+        const allButtons = document.querySelectorAll('.btn, .btn-small');
+        allButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const label = btn.querySelector('span')?.innerText || btn.innerText || 'button';
+                console.log(`📋 InfoDesk: ${label.trim()} clicked — Niyaz International text size increased for better visibility.`);
+            });
         });
         
-        console.log("✨ Updated: 'Call (Office)' replaced with 'Email' button. Save Contact includes both phone numbers & email.");
+        console.log("✅ Niyaz International text size increased (1.25rem, font-weight 800) — now more prominent while maintaining elegant pink branding.");
     </script>
 </body>
 </html>

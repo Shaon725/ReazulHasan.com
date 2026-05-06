@@ -36,9 +36,9 @@
             --instagram-gradient-end: #8134af;
             --call-teal: #34b7f1;
             --save-green: #28a745;
-            --email-red: #ea4335;
             --office-purple: #8e44ad;
             --location-teal: #1abc9c;
+            --email-red: #ea4335;
         }
 
         body {
@@ -48,7 +48,7 @@
             justify-content: center;
             align-items: center;
             font-family: 'Inter', sans-serif;
-            padding: 1.5rem;
+            padding: 1rem;
         }
 
         /* Simple card */
@@ -57,7 +57,7 @@
             width: 100%;
             background: var(--white);
             border-radius: 28px;
-            padding: 1.8rem;
+            padding: 1.5rem;
             box-shadow: var(--shadow);
             transition: var(--transition);
             border: 1px solid rgba(214, 51, 132, 0.15);
@@ -80,8 +80,8 @@
 
         .avatar {
             flex-shrink: 0;
-            width: 85px;
-            height: 85px;
+            width: 80px;
+            height: 80px;
             background: var(--light-pink);
             border-radius: 50%;
             display: flex;
@@ -109,8 +109,8 @@
         }
 
         .avatar img {
-            width: 75px;
-            height: 75px;
+            width: 70px;
+            height: 70px;
             object-fit: cover;
             border-radius: 50%;
             background: var(--white);
@@ -122,7 +122,7 @@
         }
 
         .info-text h2 {
-            font-size: 1.7rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--black);
             margin-bottom: 0.25rem;
@@ -135,41 +135,41 @@
             gap: 6px;
             background: var(--light-pink);
             color: var(--dark-pink);
-            padding: 0.3rem 1rem;
+            padding: 0.25rem 0.9rem;
             border-radius: 40px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            margin-top: 0.3rem;
+            margin-top: 0.25rem;
         }
 
         .job-position i {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--primary-pink);
         }
 
-        /* Enlarged Niyaz International text - INCREASED SIZE */
+        /* Enlarged Niyaz International text - responsive */
         .desk-tag {
-            margin-top: 0.7rem;
-            font-size: 1.1rem;      /* increased from 0.9rem */
+            margin-top: 0.6rem;
+            font-size: 0.95rem;
             color: var(--dark-gray);
             display: flex;
             align-items: center;
-            gap: 10px;               /* slightly more gap for balance */
+            gap: 8px;
             background: var(--light-gray);
             width: fit-content;
-            padding: 0.5rem 1.4rem;  /* increased padding for larger presence */
+            padding: 0.4rem 1.2rem;
             border-radius: 40px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
 
         .desk-tag i {
             color: var(--primary-pink);
-            font-size: 1.1rem;       /* icon larger to match text */
+            font-size: 1rem;
         }
         
         .desk-tag span {
-            font-weight: 800;         /* extra bold for maximum impact */
-            font-size: 1.25rem;      /* significantly larger than before */
+            font-weight: 800;
+            font-size: 1.1rem;
             color: var(--dark-pink);
             letter-spacing: -0.2px;
             background: linear-gradient(135deg, var(--dark-pink) 0%, var(--primary-pink) 100%);
@@ -188,11 +188,10 @@
         }
 
         /* ============================================
-           BUTTON SYSTEM - FULLY FIXED ANIMATIONS
-           All buttons (standard + small) have consistent, smooth animations
+           BUTTON SYSTEM - OPTIMIZED FOR MOBILE
            ============================================ */
         
-        /* Base button styles - ALL buttons share these animation properties */
+        /* Base button styles */
         .btn, .btn-small {
             display: inline-flex;
             flex-direction: column;
@@ -209,24 +208,24 @@
             position: relative;
             overflow: hidden;
             transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            gap: 6px;
+            gap: 5px;
             outline: none;
         }
         
-        /* Standard size for top row */
+        /* Standard size (desktop default) */
         .btn {
-            padding: 0.7rem 0.2rem;
-            min-width: 70px;
+            padding: 0.6rem 0.2rem;
+            min-width: 65px;
         }
         
         .btn i {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             transition: transform 0.25s ease, color 0.2s ease, filter 0.2s ease;
             line-height: 1;
         }
         
         .btn span {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-weight: 500;
             transition: color 0.2s ease, transform 0.2s ease;
             letter-spacing: -0.1px;
@@ -234,21 +233,21 @@
             line-height: 1.2;
         }
         
-        /* SMALL BUTTON VARIANT - GSM, Office, Location, Save Contact */
+        /* SMALL BUTTON VARIANT */
         .btn-small {
-            padding: 0.48rem 0.2rem;
-            min-width: 62px;
-            gap: 5px;
+            padding: 0.45rem 0.2rem;
+            min-width: 58px;
+            gap: 4px;
         }
         
         .btn-small i {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             transition: transform 0.25s ease, color 0.2s ease, filter 0.2s ease;
             line-height: 1;
         }
         
         .btn-small span {
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             font-weight: 500;
             transition: color 0.2s ease, transform 0.2s ease;
             letter-spacing: -0.1px;
@@ -256,13 +255,134 @@
             line-height: 1.2;
         }
         
-        button.btn, button.btn-small {
-            background: var(--light-gray);
-            border: 1px solid rgba(0,0,0,0.05);
-            width: 100%;
+        /* ========== MOBILE OPTIMIZATION - Buttons are appropriately sized ========== */
+        @media (max-width: 520px) {
+            .info-card {
+                padding: 1.2rem;
+            }
+            
+            .profile-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.6rem;
+                margin-bottom: 1.2rem;
+            }
+            
+            .desk-tag, .job-position {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .desk-tag span {
+                font-size: 0.95rem;
+            }
+            
+            .desk-tag i {
+                font-size: 0.9rem;
+            }
+            
+            .desk-tag {
+                padding: 0.35rem 1rem;
+            }
+            
+            /* Smaller but still touch-friendly buttons on mobile */
+            .btn {
+                padding: 0.5rem 0.15rem;
+                min-width: 55px;
+                gap: 4px;
+            }
+            
+            .btn i {
+                font-size: 1.2rem;
+            }
+            
+            .btn span {
+                font-size: 0.58rem;
+            }
+            
+            .btn-small {
+                padding: 0.4rem 0.15rem;
+                min-width: 52px;
+                gap: 3px;
+            }
+            
+            .btn-small i {
+                font-size: 1rem;
+            }
+            
+            .btn-small span {
+                font-size: 0.55rem;
+            }
+            
+            .button-row, .button-row-small, .email-row {
+                gap: 0.6rem;
+                margin: 0.9rem 0 0.6rem 0;
+            }
+            
+            .assistant-note {
+                font-size: 0.7rem;
+                padding-top: 0.9rem;
+                margin-top: 1.2rem;
+                gap: 6px;
+            }
+            
+            .address-text {
+                font-size: 0.75rem;
+            }
+            
+            .info-text h2 {
+                font-size: 1.35rem;
+            }
+            
+            .avatar {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .avatar img {
+                width: 60px;
+                height: 60px;
+            }
         }
         
-        /* ========== RIPPLE EFFECT ========== */
+        /* Extra small devices (very compact) */
+        @media (max-width: 400px) {
+            .btn {
+                padding: 0.45rem 0.1rem;
+                min-width: 48px;
+            }
+            
+            .btn i {
+                font-size: 1.05rem;
+            }
+            
+            .btn span {
+                font-size: 0.52rem;
+            }
+            
+            .btn-small {
+                padding: 0.35rem 0.1rem;
+                min-width: 46px;
+            }
+            
+            .btn-small i {
+                font-size: 0.9rem;
+            }
+            
+            .btn-small span {
+                font-size: 0.48rem;
+            }
+            
+            .button-row, .button-row-small, .email-row {
+                gap: 0.5rem;
+            }
+            
+            .address-text {
+                font-size: 0.68rem;
+            }
+        }
+        
+        /* RIPPLE EFFECT */
         .btn::before, .btn-small::before {
             content: '';
             position: absolute;
@@ -283,7 +403,7 @@
             height: 280%;
         }
         
-        /* ========== SHIMMER / SWEEP EFFECT ========== */
+        /* SHIMMER EFFECT */
         .btn::after, .btn-small::after {
             content: '';
             position: absolute;
@@ -304,14 +424,14 @@
             left: 120%;
         }
         
-        /* ========== HOVER LIFT, ICON BOUNCE, TEXT SCALE ========== */
+        /* HOVER EFFECTS */
         .btn:hover, .btn-small:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
         }
         
         .btn:hover i, .btn-small:hover i {
-            transform: scale(1.15) translateY(-2px);
+            transform: scale(1.1) translateY(-1px);
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
         }
         
@@ -320,34 +440,20 @@
             font-weight: 600;
         }
         
-        /* ========== ACTIVE / CLICK FEEDBACK ========== */
+        /* ACTIVE FEEDBACK */
         .btn:active, .btn-small:active {
             transform: translateY(2px) scale(0.97);
             transition: transform 0.06s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
-        /* ========== FOCUS STATE FOR ACCESSIBILITY ========== */
-        .btn:focus-visible, .btn-small:focus-visible {
-            outline: 2px solid var(--primary-pink);
-            outline-offset: 2px;
-        }
-        
-        /* ========== BRAND SPECIFIC COLORS (Top Row) ========== */
+        /* ========== BRAND SPECIFIC COLORS ========== */
         .btn-whatsapp i { color: var(--whatsapp-green); }
-        .btn-whatsapp:hover { background: var(--whatsapp-green); border-color: #128C7E; box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);}
+        .btn-whatsapp:hover { background: var(--whatsapp-green); border-color: #128C7E; box-shadow: 0 6px 14px rgba(37, 211, 102, 0.3);}
         .btn-whatsapp:hover i, .btn-whatsapp:hover span { color: white; }
         
-        .btn-email i { color: var(--email-red); }
-        .btn-email:hover { background: var(--email-red); border-color: #c5221f; box-shadow: 0 6px 16px rgba(234, 67, 53, 0.35);}
-        .btn-email:hover i, .btn-email:hover span { color: white; }
-        
         .btn-website i { color: var(--dark-gray); }
-        .btn-website:hover { background: var(--primary-pink); border-color: var(--dark-pink); box-shadow: 0 6px 16px rgba(214, 51, 132, 0.4);}
+        .btn-website:hover { background: var(--primary-pink); border-color: var(--dark-pink); box-shadow: 0 6px 14px rgba(214, 51, 132, 0.35);}
         .btn-website:hover i, .btn-website:hover span { color: white; }
-        
-        .btn-facebook i { color: var(--facebook-blue); }
-        .btn-facebook:hover { background: var(--facebook-blue); border-color: #0e5ec7; box-shadow: 0 6px 16px rgba(24, 119, 242, 0.35);}
-        .btn-facebook:hover i, .btn-facebook:hover span { color: white; }
         
         .btn-instagram i {
             background: radial-gradient(circle at 30% 110%, var(--instagram-gradient-start) 0%, var(--instagram-gradient-mid) 50%, var(--instagram-gradient-end) 100%);
@@ -361,7 +467,7 @@
         .btn-instagram:hover {
             background: linear-gradient(135deg, var(--instagram-gradient-start), var(--instagram-gradient-mid), var(--instagram-gradient-end));
             border-color: #c13584;
-            box-shadow: 0 6px 16px rgba(221, 42, 123, 0.4);
+            box-shadow: 0 6px 14px rgba(221, 42, 123, 0.35);
         }
         .btn-instagram:hover i {
             background: white;
@@ -371,25 +477,37 @@
         }
         .btn-instagram:hover span { color: white; }
         
-        /* ========== SMALL BUTTONS BRAND COLORS (GSM, Office, Location, Save) ========== */
+        .btn-facebook i { color: var(--facebook-blue); }
+        .btn-facebook:hover { background: var(--facebook-blue); border-color: #0e5ec7; box-shadow: 0 6px 14px rgba(24, 119, 242, 0.3);}
+        .btn-facebook:hover i, .btn-facebook:hover span { color: white; }
+        
+        /* EMAIL BUTTON STYLES */
+        .btn-email {
+            flex: 1;
+        }
+        .btn-email i { color: var(--email-red); }
+        .btn-email:hover { background: var(--email-red); border-color: #c5221f; box-shadow: 0 6px 14px rgba(234, 67, 53, 0.3);}
+        .btn-email:hover i, .btn-email:hover span { color: white; }
+        
+        /* Small buttons */
         .btn-gsm i { color: var(--call-teal); }
-        .btn-gsm:hover { background: #128C7E; border-color: #0e6e5e; box-shadow: 0 6px 16px rgba(52, 183, 241, 0.4);}
+        .btn-gsm:hover { background: #128C7E; border-color: #0e6e5e; box-shadow: 0 6px 14px rgba(52, 183, 241, 0.35);}
         .btn-gsm:hover i, .btn-gsm:hover span { color: white; }
         
         .btn-office i { color: var(--office-purple); }
-        .btn-office:hover { background: var(--office-purple); border-color: #6c3483; box-shadow: 0 6px 16px rgba(142, 68, 173, 0.4);}
+        .btn-office:hover { background: var(--office-purple); border-color: #6c3483; box-shadow: 0 6px 14px rgba(142, 68, 173, 0.35);}
         .btn-office:hover i, .btn-office:hover span { color: white; }
         
         .btn-location i { color: var(--location-teal); }
-        .btn-location:hover { background: var(--location-teal); border-color: #16a085; box-shadow: 0 6px 16px rgba(26, 188, 156, 0.45);}
+        .btn-location:hover { background: var(--location-teal); border-color: #16a085; box-shadow: 0 6px 14px rgba(26, 188, 156, 0.4);}
         .btn-location:hover i, .btn-location:hover span { color: white; }
         
         .btn-save i { color: var(--save-green); }
         .btn-save span { color: #155724; font-weight: 600; }
-        .btn-save:hover { background: var(--save-green); border-color: #1e7e34; box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);}
+        .btn-save:hover { background: var(--save-green); border-color: #1e7e34; box-shadow: 0 6px 14px rgba(40, 167, 69, 0.35);}
         .btn-save:hover i, .btn-save:hover span { color: white; }
         
-        /* Subtle pulse animation for Save Contact button */
+        /* Pulse animation for Save Contact */
         .btn-save {
             animation: gentleGlowPulse 2.2s infinite ease-in-out;
         }
@@ -400,8 +518,8 @@
                 border-color: rgba(40, 167, 69, 0.1);
             }
             50% {
-                box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.3);
-                border-color: rgba(40, 167, 69, 0.25);
+                box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.25);
+                border-color: rgba(40, 167, 69, 0.2);
             }
             100% {
                 box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
@@ -409,13 +527,13 @@
             }
         }
         
-        /* ========== BUTTON ROWS LAYOUT ========== */
+        /* BUTTON ROWS LAYOUT */
         .button-row {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            gap: 0.8rem;
-            margin: 1.2rem 0 0.8rem 0;
+            gap: 0.7rem;
+            margin: 1rem 0 0.7rem 0;
         }
         
         .button-row .btn, .button-row .btn-small {
@@ -425,30 +543,42 @@
         .button-row-small {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.8rem;
-            margin: 0.8rem 0;
+            gap: 0.7rem;
+            margin: 0.7rem 0;
         }
         
         .button-row-small .btn-small {
             flex: 1;
         }
         
-        /* ========== ENLARGED ADDRESS FOOTER - BOLD & PINK COLOR (matching Niyaz International) ========== */
+        /* EMAIL ROW - two buttons side by side */
+        .email-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 0.7rem 0;
+        }
+        
+        .email-row .btn-email {
+            flex: 1;
+        }
+        
+        /* Address footer */
         .assistant-note {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-align: center;
-            margin-top: 1.4rem;
+            margin-top: 1.2rem;
             border-top: 1px solid var(--medium-gray);
-            padding-top: 1.1rem;
+            padding-top: 1rem;
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             font-weight: 500;
             line-height: 1.4;
             background: rgba(248, 215, 218, 0.2);
             border-radius: 20px;
-            padding-bottom: 0.6rem;
+            padding-bottom: 0.5rem;
             padding-left: 0.4rem;
             padding-right: 0.4rem;
             transition: all 0.2s ease;
@@ -456,18 +586,17 @@
         
         .assistant-note i {
             color: var(--primary-pink);
-            font-size: 1rem;
+            font-size: 0.9rem;
             transition: transform 0.2s ease;
-            margin-top: 3px;
+            margin-top: 2px;
         }
         
         .assistant-note:hover i {
             transform: translateX(3px);
         }
         
-        /* LOCATION TEXT STYLES - PINK like Niyaz International */
         .address-text {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 800 !important;
             color: var(--dark-pink) !important;
             letter-spacing: 0.01em;
@@ -478,7 +607,6 @@
             display: inline-block;
         }
         
-        /* subtle hover effect on address */
         .assistant-note:hover .address-text {
             color: var(--primary-pink) !important;
             text-decoration: underline;
@@ -487,91 +615,7 @@
             text-decoration-color: var(--primary-pink);
         }
         
-        .assistant-note span.address-text {
-            font-weight: 800;
-            font-family: 'Inter', sans-serif;
-        }
-        
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 520px) {
-            .info-card {
-                padding: 1.4rem;
-            }
-            .profile-row {
-                flex-direction: column;
-                text-align: center;
-                gap: 0.8rem;
-            }
-            .desk-tag, .job-position {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            /* responsive scaling for Niyaz International text */
-            .desk-tag span {
-                font-size: 1.1rem;
-            }
-            .desk-tag i {
-                font-size: 1rem;
-            }
-            .desk-tag {
-                padding: 0.4rem 1.2rem;
-            }
-            .btn i {
-                font-size: 1.3rem;
-            }
-            .btn span {
-                font-size: 0.65rem;
-            }
-            .btn {
-                padding: 0.6rem 0.15rem;
-                min-width: 65px;
-            }
-            .btn-small i {
-                font-size: 1.1rem;
-            }
-            .btn-small span {
-                font-size: 0.55rem;
-            }
-            .btn-small {
-                padding: 0.42rem 0.15rem;
-                min-width: 56px;
-                gap: 4px;
-            }
-            .button-row, .button-row-small {
-                gap: 0.6rem;
-            }
-            .assistant-note {
-                font-size: 0.75rem;
-                gap: 6px;
-            }
-            .address-text {
-                font-size: 0.82rem;
-                font-weight: 800;
-            }
-        }
-        
-        @media (max-width: 400px) {
-            .btn span {
-                font-size: 0.6rem;
-            }
-            .btn {
-                min-width: 58px;
-            }
-            .btn-small span {
-                font-size: 0.5rem;
-            }
-            .btn-small {
-                min-width: 52px;
-            }
-            .address-text {
-                font-size: 0.76rem;
-            }
-            .desk-tag span {
-                font-size: 1rem;
-            }
-        }
-        
-        /* ========== ENTRY ANIMATIONS (Staggered fade-in) ========== */
+        /* ENTRY ANIMATIONS */
         .info-card {
             animation: fadeSlideUp 0.45s ease-out;
         }
@@ -579,16 +623,6 @@
         .btn, .btn-small {
             animation: fadeInScale 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2) backwards;
         }
-        
-        .btn:nth-child(1) { animation-delay: 0.02s; }
-        .btn:nth-child(2) { animation-delay: 0.06s; }
-        .btn:nth-child(3) { animation-delay: 0.1s; }
-        .btn:nth-child(4) { animation-delay: 0.14s; }
-        .btn:nth-child(5) { animation-delay: 0.18s; }
-        .button-row .btn-small:nth-child(1) { animation-delay: 0.22s; }
-        .button-row .btn-small:nth-child(2) { animation-delay: 0.26s; }
-        .button-row-small .btn-small:nth-child(1) { animation-delay: 0.30s; }
-        .button-row-small .btn-small:nth-child(2) { animation-delay: 0.34s; }
         
         @keyframes fadeSlideUp {
             from {
@@ -633,31 +667,39 @@
             </div>
         </div>
 
-        <!-- ROW 1: Main Social & Web (Standard size with full animations) -->
+        <!-- ROW 1: WhatsApp, Website, Instagram, Facebook -->
         <div class="button-row">
             <a href="#" class="btn btn-whatsapp" id="whatsappBtn">
                 <i class="fab fa-whatsapp"></i>
                 <span>WhatsApp</span>
             </a>
-            <a href="#" class="btn btn-email" id="emailBtn">
-                <i class="fas fa-envelope"></i>
-                <span>Email</span>
-            </a>
             <a href="#" class="btn btn-website" id="websiteBtn">
                 <i class="fas fa-globe"></i>
                 <span>Website</span>
-            </a>
-            <a href="#" class="btn btn-facebook" id="facebookBtn">
-                <i class="fab fa-facebook-f"></i>
-                <span>Facebook</span>
             </a>
             <a href="#" class="btn btn-instagram" id="instagramBtn">
                 <i class="fab fa-instagram"></i>
                 <span>Instagram</span>
             </a>
+            <a href="#" class="btn btn-facebook" id="facebookBtn">
+                <i class="fab fa-facebook-f"></i>
+                <span>Facebook</span>
+            </a>
         </div>
 
-        <!-- ROW 2: GSM + Office (Small buttons with fixed animations) -->
+        <!-- ROW 2: TWO EMAIL BUTTONS (side by side) - Email 1: hasan@niyazinternational.com, Email 2: info@niyazinternational.com -->
+        <div class="email-row">
+            <a href="#" class="btn btn-email" id="emailBtn1">
+                <i class="fas fa-envelope"></i>
+                <span>Email</span>
+            </a>
+            <a href="#" class="btn btn-email" id="emailBtn2">
+                <i class="fas fa-envelope"></i>
+                <span>Info Mail</span>
+            </a>
+        </div>
+
+        <!-- ROW 3: GSM + Office -->
         <div class="button-row">
             <a href="#" class="btn-small btn-gsm" id="actionCallPersonalBtn">
                 <i class="fas fa-mobile-alt"></i>
@@ -669,7 +711,7 @@
             </a>
         </div>
 
-        <!-- ROW 3: Location + Save Contact (Small buttons with fixed animations) -->
+        <!-- ROW 4: Location + Save Contact -->
         <div class="button-row-small">
             <a href="#" class="btn-small btn-location" id="mapBtn">
                 <i class="fas fa-map-marker-alt"></i>
@@ -678,11 +720,11 @@
             <button class="btn-small btn-save" id="saveContactBtn">
                 <i class="fas fa-address-card"></i>
                 <span>Save Contact</span>
-                <i class="fas fa-download" style="font-size: 0.9rem; margin-left: 2px;"></i>
+                <i class="fas fa-download" style="font-size: 0.8rem; margin-left: 2px;"></i>
             </button>
         </div>
 
-        <!-- Address footer - BOLD PINK LOCATION TEXT -->
+        <!-- Address footer -->
         <div class="assistant-note">
             <i class="fas fa-map"></i> 
             <span class="address-text"><strong>Darcom Business Tower. 7th Floor, Office No.710. South Al Azaiba, Jami Al Akber Street. Muscat, Sultanate of Oman.</strong></span>
@@ -692,43 +734,60 @@
     <script>
         // ======================= CONTACT INFORMATION =======================
         const personalPhoneNumber = "+96877171412";
-        const officePhoneNumber = "+96824200000";
-        const emailAddress = "hasan@niyazinternational.com";
+        const officePhoneNumber = "+96824490990";
+        
+        // Two different email addresses
+        const emailAddress1 = "hasan@niyazinternational.com";
+        const emailAddress2 = "info@niyazinternational.com";
+        
         const fullName = "Reazul Hasan";
         const jobTitle = "Head of Operations and Facilities";
         const company = "Niyaz International";
         const websiteUrl = "https://niyazinternational.com/";
-        const facebookUrl = "https://www.facebook.com/p/Niyaz-International-100094974616420/";
         const instagramUrl = "https://www.instagram.com/niyaz_international_llc";
+        const facebookUrl = "https://www.facebook.com/p/Niyaz-International-100094974616420/";
         
         const officeAddress = "Darcom Business Tower. 7th Floor, Office No.710. South Al Azaiba, Jami Al Akber Street. Muscat, Sultanate of Oman.";
         const encodedAddress = encodeURIComponent(officeAddress);
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+        
+        // Email subjects and bodies for both buttons
+        const emailSubject1 = encodeURIComponent(`Inquiry for ${fullName} - ${company}`);
+        const emailBody1 = encodeURIComponent(`Dear ${fullName},\n\nI came across your information desk and would like to get in touch.\n\nBest regards,`);
+        
+        const emailSubject2 = encodeURIComponent(`Inquiry - Niyaz International`);
+        const emailBody2 = encodeURIComponent(`Hello,\n\nI came across your information desk and would like to get in touch regarding your services.\n\nBest regards,`);
         
         // ---------- ROW 1: Social Actions ----------
         const whatsappLink = document.getElementById('whatsappBtn');
         whatsappLink.href = `https://wa.me/${personalPhoneNumber.replace(/[^0-9]/g, '')}?text=Hello%20Reazul%20Hasan%2C%20I%20need%20assistance%20from%20Information%20Desk.`;
         whatsappLink.setAttribute('target', '_blank');
         
-        const emailBtn = document.getElementById('emailBtn');
-        const emailSubject = encodeURIComponent(`Inquiry for ${fullName} - ${company}`);
-        const emailBody = encodeURIComponent(`Dear ${fullName},\n\nI came across your information desk and would like to get in touch.\n\nBest regards,`);
-        emailBtn.href = `mailto:${emailAddress}?subject=${emailSubject}&body=${emailBody}`;
-        emailBtn.setAttribute('target', '_blank');
-        
         const websiteLink = document.getElementById('websiteBtn');
         websiteLink.href = websiteUrl;
         websiteLink.setAttribute('target', '_blank');
         
-        const fbLink = document.getElementById('facebookBtn');
-        fbLink.href = facebookUrl;
-        fbLink.setAttribute('target', '_blank');
+        const instagramLink = document.getElementById('instagramBtn');
+        instagramLink.href = instagramUrl;
+        instagramLink.setAttribute('target', '_blank');
         
-        const igLink = document.getElementById('instagramBtn');
-        igLink.href = instagramUrl;
-        igLink.setAttribute('target', '_blank');
+        const facebookLink = document.getElementById('facebookBtn');
+        facebookLink.href = facebookUrl;
+        facebookLink.setAttribute('target', '_blank');
         
-        // ---------- ROW 2: Call Buttons with dialer handling ----------
+        // ---------- ROW 2: TWO EMAIL BUTTONS with different email addresses ----------
+        const emailBtn1 = document.getElementById('emailBtn1');
+        const emailBtn2 = document.getElementById('emailBtn2');
+        
+        // Email 1: hasan@niyazinternational.com (personal work email)
+        emailBtn1.href = `mailto:${emailAddress1}?subject=${emailSubject1}&body=${emailBody1}`;
+        emailBtn1.setAttribute('target', '_blank');
+        
+        // Email 2: info@niyazinternational.com (general company info)
+        emailBtn2.href = `mailto:${emailAddress2}?subject=${emailSubject2}&body=${emailBody2}`;
+        emailBtn2.setAttribute('target', '_blank');
+        
+        // ---------- ROW 3: Call Buttons ----------
         const actionCallPersonalBtn = document.getElementById('actionCallPersonalBtn');
         actionCallPersonalBtn.href = `tel:${personalPhoneNumber}`;
         actionCallPersonalBtn.addEventListener('click', (e) => {
@@ -751,12 +810,12 @@
             }
         });
         
-        // ---------- ROW 3: Location + Save Contact ----------
+        // ---------- ROW 4: Location + Save Contact ----------
         const mapBtn = document.getElementById('mapBtn');
         mapBtn.href = mapsUrl;
         mapBtn.setAttribute('target', '_blank');
         
-        // vCard generation
+        // vCard generation (includes both emails? we'll include the primary personal email for vCard)
         function generateVCard() {
             const phonePersonal = personalPhoneNumber;
             const phoneOffice = officePhoneNumber;
@@ -771,7 +830,8 @@
                 `TITLE:${jobTitle}`,
                 `TEL;TYPE=WORK,VOICE:${phoneOffice}`,
                 `TEL;TYPE=CELL,VOICE:${phonePersonal}`,
-                `EMAIL;TYPE=WORK:${emailAddress}`,
+                `EMAIL;TYPE=WORK:${emailAddress1}`,
+                `EMAIL;TYPE=WORK:${emailAddress2}`,
                 `ADR;TYPE=WORK:;;${formattedAddress};;;Oman`,
                 `URL;TYPE=WORK:${websiteUrl}`,
                 "END:VCARD"
@@ -798,23 +858,14 @@
             e.preventDefault();
             try {
                 downloadVCard();
-                alert("✅ Contact saved! vCard file downloaded.");
+                alert("✅ Contact saved! vCard file downloaded with both email addresses.");
             } catch (err) {
                 console.error("Error:", err);
                 alert("⚠️ Could not generate contact file.");
             }
         });
         
-        // Log all interactions for debugging
-        const allButtons = document.querySelectorAll('.btn, .btn-small');
-        allButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const label = btn.querySelector('span')?.innerText || btn.innerText || 'button';
-                console.log(`📋 InfoDesk: ${label.trim()} clicked — Niyaz International text size increased for better visibility.`);
-            });
-        });
-        
-        console.log("✅ Niyaz International text size increased (1.25rem, font-weight 800) — now more prominent while maintaining elegant pink branding.");
+        console.log("✅ Email 2 button fixed: now uses info@niyazinternational.com. Both email buttons are working correctly. Mobile view optimized with properly sized buttons.");
     </script>
 </body>
 </html>
